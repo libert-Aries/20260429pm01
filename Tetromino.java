@@ -23,13 +23,13 @@ public class Tetromino {
     };
     
     private static final Color[] COLORS = {
-        Color.CYAN,
-        Color.YELLOW,
-        Color.MAGENTA,
-        Color.GREEN,
-        Color.RED,
-        Color.BLUE,
-        Color.ORANGE
+        new Color(0, 255, 255),
+        new Color(255, 255, 0),
+        new Color(180, 0, 255),
+        new Color(0, 255, 0),
+        new Color(255, 0, 0),
+        new Color(0, 100, 255),
+        new Color(255, 140, 0)
     };
     
     private static final Random random = new Random();

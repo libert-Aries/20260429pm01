@@ -293,7 +293,7 @@ public class TetrisGame extends JFrame {
             updateScore(score);
             
             currentPiece = Tetromino.getRandomPiece();
-            nextPiece = Tetromino.getRandomPiece();
+            nextPiece = Tetromino.getRandomPiece(currentPiece.getColor());
             drawNextPiece();
             
             if (timer != null) {
@@ -511,7 +511,7 @@ public class TetrisGame extends JFrame {
         
         private void spawnNewPiece() {
             currentPiece = nextPiece;
-            nextPiece = Tetromino.getRandomPiece();
+            nextPiece = Tetromino.getRandomPiece(currentPiece.getColor());
             drawNextPiece();
             
             if (!canMove(currentPiece, 0, 0)) {

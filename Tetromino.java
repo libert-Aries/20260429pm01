@@ -34,18 +34,46 @@ public class Tetromino {
     
     private static final Random random = new Random();
     
-    private Tetromino(Type type) {
+    private Tetromino(Type type, Color color) {
         this.type = type;
         this.shape = deepCopy(SHAPES[type.ordinal()]);
-        this.color = COLORS[type.ordinal()];
+        this.color = color;
         this.x = 4;
         this.y = -shape.length;
+    }
+    
+    public static Color getRandomColor() {
+        return COLORS[random.nextInt(COLORS.length)];
+    }
+    
+    public static Color getRandomColor(Color excludeColor) {
+        if (excludeColor == null) {
+            return getRandomColor();
+        }
+        Color newColor;
+        do {
+            newColor = getRandomColor();
+        } while (colorsEqual(newColor, excludeColor));
+        return newColor;
+    }
+    
+    private static boolean colorsEqual(Color c1, Color c2) {
+        if (c1 == null || c2 == null) return false;
+        return c1.getRGB() == c2.getRGB();
     }
     
     public static Tetromino getRandomPiece() {
         Type[] types = Type.values();
         Type randomType = types[random.nextInt(types.length)];
-        return new Tetromino(randomType);
+        Color randomColor = getRandomColor();
+        return new Tetromino(randomType, randomColor);
+    }
+    
+    public static Tetromino getRandomPiece(Color excludeColor) {
+        Type[] types = Type.values();
+        Type randomType = types[random.nextInt(types.length)];
+        Color randomColor = getRandomColor(excludeColor);
+        return new Tetromino(randomType, randomColor);
     }
     
     public Tetromino(int[][] shape, Color color, int x, int y, Type type) {

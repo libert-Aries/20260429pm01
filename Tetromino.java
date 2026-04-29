@@ -1,0 +1,113 @@
+import java.awt.Color;
+import java.util.Random;
+
+public class Tetromino {
+    private int[][] shape;
+    private Color color;
+    private int x;
+    private int y;
+    private Type type;
+    
+    public enum Type {
+        I, O, T, S, Z, J, L
+    }
+    
+    private static final int[][][] SHAPES = {
+        {{1, 1, 1, 1}},
+        {{1, 1}, {1, 1}},
+        {{0, 1, 0}, {1, 1, 1}},
+        {{0, 1, 1}, {1, 1, 0}},
+        {{1, 1, 0}, {0, 1, 1}},
+        {{1, 0, 0}, {1, 1, 1}},
+        {{0, 0, 1}, {1, 1, 1}}
+    };
+    
+    private static final Color[] COLORS = {
+        Color.CYAN,
+        Color.YELLOW,
+        Color.MAGENTA,
+        Color.GREEN,
+        Color.RED,
+        Color.BLUE,
+        Color.ORANGE
+    };
+    
+    private static final Random random = new Random();
+    
+    private Tetromino(Type type) {
+        this.type = type;
+        this.shape = deepCopy(SHAPES[type.ordinal()]);
+        this.color = COLORS[type.ordinal()];
+        this.x = 4;
+        this.y = -shape.length;
+    }
+    
+    public static Tetromino getRandomPiece() {
+        Type[] types = Type.values();
+        Type randomType = types[random.nextInt(types.length)];
+        return new Tetromino(randomType);
+    }
+    
+    public Tetromino(int[][] shape, Color color, int x, int y, Type type) {
+        this.shape = deepCopy(shape);
+        this.color = color;
+        this.x = x;
+        this.y = y;
+        this.type = type;
+    }
+    
+    public Tetromino rotate() {
+        int rows = shape.length;
+        int cols = shape[0].length;
+        
+        int[][] rotated = new int[cols][rows];
+        
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                rotated[j][rows - 1 - i] = shape[i][j];
+            }
+        }
+        
+        return new Tetromino(rotated, color, x, y, type);
+    }
+    
+    public void moveLeft() {
+        x--;
+    }
+    
+    public void moveRight() {
+        x++;
+    }
+    
+    public void moveDown() {
+        y++;
+    }
+    
+    private int[][] deepCopy(int[][] original) {
+        int[][] copy = new int[original.length][];
+        for (int i = 0; i < original.length; i++) {
+            copy[i] = original[i].clone();
+        }
+        return copy;
+    }
+    
+    public int[][] getShape() {
+        return deepCopy(shape);
+    }
+    
+    public Color getColor() {
+        return color;
+    }
+    
+    public int getX() {
+        return x;
+    }
+    
+    public int getY() {
+        return y;
+    }
+    
+    public Type getType() {
+        return type;
+    }
+}

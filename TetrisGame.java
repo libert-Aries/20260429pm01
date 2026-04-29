@@ -18,8 +18,10 @@ public class TetrisGame extends JFrame {
     private static final int BOARD_HEIGHT = 20;
     private static final int BLOCK_SIZE = 30;
     
-    private static final String[] DIFFICULTIES = {"简单", "普通", "困难", "地狱"};
-    private static final int[] SPEEDS = {800, 500, 300, 150};
+    private static final String[] DIFFICULTIES = {"入门", "简单", "普通", "困难", "专家", "大师", "地狱", "噩梦"};
+    private static final int[] SPEEDS = {1200, 900, 600, 400, 280, 200, 120, 70};
+    
+    private static final int[] PRIMES = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71};
     
     public TetrisGame() {
         setTitle("俄罗斯方块");
@@ -190,17 +192,18 @@ public class TetrisGame extends JFrame {
     
     private void showAbout() {
         JOptionPane.showMessageDialog(this, 
-            "俄罗斯方块 v1.0\n\n" +
+            "俄罗斯方块 v1.1\n\n" +
             "特色功能:\n" +
             "• 记录历史最高分\n" +
-            "• 多种难度选择\n" +
-            "• 不同颜色方块\n" +
+            "• 8种难度选择\n" +
+            "• 高对比度颜色方块\n" +
             "• 连消奖励分数\n\n" +
             "计分规则:\n" +
             "• 消1行: 5分\n" +
-            "• 消2行: 20分\n" +
-            "• 消3行: 30分\n" +
-            "• 消4行: 40分",
+            "• 消2行: 20分 (5×2×第1个质数)\n" +
+            "• 消3行: 30分 (5×2×第2个质数)\n" +
+            "• 消4行: 50分 (5×2×第3个质数)\n" +
+            "• 消5行: 70分 (5×2×第4个质数)",
             "关于游戏", JOptionPane.INFORMATION_MESSAGE);
     }
     
@@ -469,18 +472,41 @@ public class TetrisGame extends JFrame {
         
         private int calculateScore(int linesCleared) {
             int baseScore = 5;
-            switch (linesCleared) {
-                case 1:
-                    return baseScore;
-                case 2:
-                    return baseScore * 4;
-                case 3:
-                    return baseScore * 6;
-                case 4:
-                    return baseScore * 8;
-                default:
-                    return baseScore * linesCleared * 2;
+            if (linesCleared == 1) {
+                return baseScore;
+            } else if (linesCleared >= 2) {
+                int primeIndex = linesCleared - 2;
+                if (primeIndex < PRIMES.length) {
+                    return baseScore * 2 * PRIMES[primeIndex];
+                } else {
+                    return baseScore * 2 * getNthPrime(primeIndex + 1);
+                }
             }
+            return 0;
+        }
+        
+        private int getNthPrime(int n) {
+            if (n <= PRIMES.length) {
+                return PRIMES[n - 1];
+            }
+            int count = PRIMES.length;
+            int num = PRIMES[PRIMES.length - 1] + 1;
+            while (count < n) {
+                boolean isPrime = true;
+                for (int p : PRIMES) {
+                    if (p * p > num) break;
+                    if (num % p == 0) {
+                        isPrime = false;
+                        break;
+                    }
+                }
+                if (isPrime) {
+                    count++;
+                    if (count == n) return num;
+                }
+                num++;
+            }
+            return num;
         }
         
         private void spawnNewPiece() {
